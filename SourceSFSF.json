@@ -1,0 +1,218 @@
+{
+    "user": {
+        "mappings": [
+            {
+                "sourcePath": "$.schemas",
+                "preserveArrayWithSingleElement": true,
+                "targetPath": "$.schemas"
+            },
+            {
+                "sourcePath": "$.id",
+                "targetVariable": "entityIdSourceSystem"
+            },
+            {
+                "sourcePath": "$.userName",
+                "targetPath": "$.userName",
+                "correlationAttribute": true
+            },
+            {
+                "sourcePath": "$.userType",
+                "targetPath": "$.userType"
+            },
+            {
+                "sourcePath": "$.name.familyName",
+                "optional": true,
+                "targetPath": "$.name.familyName"
+            },
+            {
+                "sourcePath": "$.name.givenName",
+                "optional": true,
+                "targetPath": "$.name.givenName"
+            },
+            {
+                "sourcePath": "$.name.middleName",
+                "optional": true,
+                "targetPath": "$.name.middleName"
+            },
+            {
+                "condition": "!($.name.givenName EMPTY true)",
+                "constant": "<firstName> <lastName> (<userName>)",
+                "optional": true,
+                "targetPath": "$.displayName",
+                "functions": [
+                    {
+                        "function": "replaceParameters",
+                        "placeholders": {
+                            "firstName": "$.name.givenName",
+                            "lastName": "$.name.familyName",
+                            "userName": "$.userName"
+                        }
+                    }
+                ]
+            },
+            {
+                "sourcePath": "$.name.honorificPrefix",
+                "optional": true,
+                "targetPath": "$.name.honorificPrefix"
+            },
+            {
+                "sourcePath": "$.name.honorificSuffix",
+                "optional": true,
+                "targetPath": "$.name.honorificSuffix"
+            },
+            {
+                "sourcePath": "$.name.formatted",
+                "optional": true,
+                "targetPath": "$.name.formatted"
+            },
+            {
+                "sourcePath": "$.nickName",
+                "optional": true,
+                "targetPath": "$.nickName"
+            },
+            {
+                "sourcePath": "$.preferredLanguage",
+                "optional": true,
+                "targetPath": "$.preferredLanguage"
+            },
+            {
+                "sourcePath": "$.title",
+                "optional": true,
+                "targetPath": "$.title"
+            },
+            {
+                "sourcePath": "$.externalId",
+                "optional": true,
+                "targetPath": "$.externalId"
+            },
+            {
+                "sourcePath": "$.locale",
+                "optional": true,
+                "targetPath": "$.locale"
+            },
+            {
+                "sourcePath": "$.timezone",
+                "optional": true,
+                "targetPath": "$.timezone"
+            },
+            {
+                "sourcePath": "$['urn:ietf:params:scim:schemas:extension:sap:2.0:User']['userUuid']",
+                "optional": true,
+                "targetPath": "$['urn:ietf:params:scim:schemas:extension:sap:2.0:User']['userUuid']"
+            },
+            {
+                "sourcePath": "$['urn:ietf:params:scim:schemas:extension:successfactors:2.0:User']['perPersonUuid']",
+                "optional": true,
+                "targetPath": "$['urn:ietf:params:scim:schemas:extension:successfactors:2.0:User']['perPersonUuid']"
+            },
+            {
+                "sourcePath": "$['urn:ietf:params:scim:schemas:extension:successfactors:2.0:User']['loginMethod']",
+                "optional": true,
+                "targetPath": "$['urn:ietf:params:scim:schemas:extension:successfactors:2.0:User']['loginMethod']"
+            },
+            {
+                "sourcePath": "$['urn:ietf:params:scim:schemas:extension:successfactors:2.0:User']['personIdExternal']",
+                "optional": true,
+                "targetPath": "$['urn:ietf:params:scim:schemas:extension:successfactors:2.0:User']['personIdExternal']"
+            },
+            {
+                "sourcePath": "$['urn:ietf:params:scim:schemas:extension:successfactors:2.0:User']['customFields']",
+                "optional": true,
+                "targetPath": "$['urn:ietf:params:scim:schemas:extension:successfactors:2.0:User']['customFields']"
+            },
+            {
+                "sourcePath": "$['urn:ietf:params:scim:schemas:extension:enterprise:2.0:User']['department']",
+                "optional": true,
+                "targetPath": "$['urn:ietf:params:scim:schemas:extension:enterprise:2.0:User']['department']"
+            },
+            {
+                "sourcePath": "$['urn:ietf:params:scim:schemas:extension:enterprise:2.0:User']['division']",
+                "optional": true,
+                "targetPath": "$['urn:ietf:params:scim:schemas:extension:enterprise:2.0:User']['division']"
+            },
+            {
+                "sourcePath": "$['urn:ietf:params:scim:schemas:extension:enterprise:2.0:User']['manager']['value']",
+                "optional": true,
+                "targetPath": "$['urn:ietf:params:scim:schemas:extension:enterprise:2.0:User']['manager']['value']"
+            },
+            {
+                "sourcePath": "$['urn:ietf:params:scim:schemas:extension:enterprise:2.0:User']['manager']['displayName']",
+                "optional": true,
+                "targetPath": "$['urn:ietf:params:scim:schemas:extension:enterprise:2.0:User']['manager']['displayName']"
+            },
+            {
+                "sourcePath": "$['urn:ietf:params:scim:schemas:extension:enterprise:2.0:User']['manager']['$ref']",
+                "optional": true,
+                "targetPath": "$['urn:ietf:params:scim:schemas:extension:enterprise:2.0:User']['manager']['$ref']"
+            },
+            {
+                "sourcePath": "$.phoneNumbers",
+                "preserveArrayWithSingleElement": true,
+                "optional": true,
+                "targetPath": "$.phoneNumbers"
+            },
+            {
+                "sourcePath": "$.emails",
+                "preserveArrayWithSingleElement": true,
+                "optional": true,
+                "targetPath": "$.emails"
+            },
+            {
+                "condition": "($.emails EMPTY true) || ($.emails[0].value == 'dummy@sap.com')",
+                "sourcePath": "$['urn:ietf:params:scim:schemas:extension:successfactors:2.0:User']['personIdExternal']",
+                "targetPath": "$.emails[0].value",
+                "functions": [
+                    {
+                        "function": "concatString",
+                        "suffix": "dummy@sap.com"
+                    }
+                ]
+            },
+            {
+                "sourcePath": "$.groups",
+                "preserveArrayWithSingleElement": true,
+                "optional": true,
+                "targetPath": "$.groups"
+            },
+            {
+                "sourcePath": "$['urn:ietf:params:scim:schemas:extension:sap:2.0:User']['groupDomains']",
+                "preserveArrayWithSingleElement": true,
+                "optional": true,
+                "targetPath": "$['urn:ietf:params:scim:schemas:extension:sap:2.0:User']['groupDomains']"
+            },
+            {
+                "constant": false,
+                "targetPath": "$['urn:sap:cloud:scim:schemas:extension:sap.ips.sfsf.sac:2.0:User']['hasEmbeddedAnalyticsPermission']"
+            },
+            {
+                "condition": "$['urn:ietf:params:scim:schemas:extension:sap:2.0:User']['groupDomains'][?(@.value == 'embeddedAnalyticsAccessPermission')] empty false",
+                "constant": true,
+                "targetPath": "$['urn:sap:cloud:scim:schemas:extension:sap.ips.sfsf.sac:2.0:User']['hasEmbeddedAnalyticsPermission']"
+            }
+        ]
+    },
+    "group": {
+        "ignore": true,
+        "mappings": [
+            {
+                "sourcePath": "$.id",
+                "targetPath": "$.id",
+                "targetVariable": "entityIdSourceSystem"
+            },
+            {
+                "sourcePath": "$.schemas",
+                "targetPath": "$.schemas"
+            },
+            {
+                "sourcePath": "$.displayName",
+                "targetPath": "$.displayName"
+            },
+            {
+                "sourcePath": "$.members",
+                "preserveArrayWithSingleElement": true,
+                "optional": true,
+                "targetPath": "$.members"
+            }
+        ]
+    }
+}
